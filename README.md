@@ -4,6 +4,10 @@ R3aya is a full-stack healthcare and doctor appointment booking platform designe
 
 The system provides dedicated interfaces for patients, doctors, and administrators to manage appointments, doctors, profiles, availability, and healthcare services.
 
+## 🌐 Live Demo
+
+- **Frontend:** https://cybersentinels.cloud
+- **Admin Dashboard:** https://cybersentinels.cloud/admin
 
 ## 🎨 Design
 
