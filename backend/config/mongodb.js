@@ -1,23 +1,43 @@
+
 import mongoose from "mongoose";
 
+let cached = globalThis.mongooseCache;
+
+if (!cached) {
+  cached = globalThis.mongooseCache = {
+    conn: null,
+    promise: null,
+  };
+}
+
 const connectDB = async () => {
-  mongoose.connection.on("connected", () => console.log("Database Connected"));
-  mongoose.connection.on("error", (err) =>
-    console.log("Database Connection Error:", err),
-  );
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
+  }
 
   if (!process.env.MONGODB_URI) {
-    console.error("MONGODB_URI is not defined in environment variables");
-    return;
+    throw new Error("MONGODB_URI is missing");
   }
 
-  try {
-    await mongoose.connect(`${process.env.MONGODB_URI}/prescripto`);
-  } catch (error) {
-    console.error("Initial MongoDB connection error:", error);
+  if (!cached.promise) {
+    cached.promise = mongoose
+      .connect(process.env.MONGODB_URI, {
+        dbName: "prescripto",
+        serverSelectionTimeoutMS: 15000,
+      })
+      .then((mongooseInstance) => {
+        console.log("MongoDB Connected Successfully");
+        return mongooseInstance;
+      })
+      .catch((error) => {
+        cached.promise = null;
+        console.error("MongoDB Connection Error:", error.message);
+        throw error;
+      });
   }
+
+  cached.conn = await cached.promise;
+  return cached.conn;
 };
 
 export default connectDB;
-
-// Do not use '@' symbol in your databse user's password else it will show an error.
