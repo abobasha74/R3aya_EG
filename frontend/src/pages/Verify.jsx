@@ -1,3 +1,4 @@
+
 import axios from 'axios';
 import  { useContext, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
@@ -39,14 +40,14 @@ const Verify = () => {
     }
 
     useEffect(() => {
-        if (token, appointmentId, success) {
+        if (token && appointmentId && success) {
             verifyStripe()
         }
     }, [appointmentId, success, token, verifyStripe])
 
     return (
         <div className='min-h-[60vh] flex items-center justify-center'>
-            <div className="w-20 h-20 border-4 border-gray-300 border-t-4 border-t-primary rounded-full animate-spin"></div>
+            <div className="w-20 h-20 border-4 border-[#DCE9E9] border-t-4 border-t-[#087F8C] rounded-full animate-spin"></div>
         </div>
     )
 }

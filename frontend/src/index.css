@@ -1,67 +1,140 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ---------------- Global Settings ---------------- */
+/* =====================================
+   R3AYA - PROFESSIONAL MEDICAL IDENTITY
+   ===================================== */
+
+:root {
+  --primary: #087F8C;
+  --primary-hover: #066873;
+  --primary-light: #E3F4F3;
+
+  --secondary: #16A6A1;
+  --secondary-light: #EAF8F6;
+
+  --background: #F4FAFA;
+  --surface: #FFFFFF;
+  --surface-soft: #F0F7F7;
+
+  --text-primary: #183B45;
+  --text-secondary: #647A80;
+  --text-muted: #8DA1A5;
+
+  --border: #DCE9E9;
+
+  --success: #23865B;
+  --warning: #D99524;
+  --danger: #D9534F;
+
+  --shadow-sm: 0 2px 8px rgba(24, 59, 69, 0.05);
+  --shadow-md: 0 6px 20px rgba(24, 59, 69, 0.08);
+}
+
+/* Global Settings */
 
 html {
-scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 * {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Outfit', 'Cairo', sans-serif;
   box-sizing: border-box;
-  }
+}
 
 body {
-min-height: 100vh;
-background-color: #f8f8f8;
-color: #312D2D;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--text-primary);
 }
 
-/* ---------------- Active Navbar Link ---------------- */
+/* Arabic Text */
+
+[lang="ar"],
+[dir="rtl"] {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+}
+
+/* Active Navbar Link */
 
 .active hr {
-@apply block;
+  @apply block;
+  background-color: var(--primary);
 }
 
-/* ---------------- Mobile Navbar ---------------- */
+/* Mobile Navbar */
 
 @media (max-width: 740px) {
-
-.active p {
+  .active p {
     @apply bg-primary text-white;
+  }
 }
 
+/* Buttons */
 
+button {
+  transition: all 0.2s ease;
 }
 
-/* ---------------- Remove Blue Focus Outline ---------------- */
+/* Inputs */
 
-button:focus,
+input,
+select,
+textarea {
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
 input:focus,
 select:focus,
 textarea:focus {
-outline: none;
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
 }
 
-/* ---------------- Text Selection ---------------- */
+/* Text Selection */
 
 ::selection {
-background-color: #BF6952;
-color: white;
+  background-color: var(--primary);
+  color: #FFFFFF;
 }
 
-/* ---------------- Hide Scrollbar ---------------- */
+/* Links */
+
+a {
+  transition: color 0.2s ease;
+}
+
+/* Cards */
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Scrollbar */
 
 ::-webkit-scrollbar {
-width: 0;
-height: 0;
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B8D5D5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
 }
 
 * {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  }
+  scrollbar-width: thin;
+  scrollbar-color: #B8D5D5 var(--background);
+}

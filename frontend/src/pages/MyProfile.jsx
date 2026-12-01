@@ -1,3 +1,4 @@
+
 import { useContext, useState } from "react";
 import { AppContext } from "../context/AppContext";
 import axios from "axios";
@@ -69,7 +70,7 @@ const MyProfile = () => {
             overflow-hidden
             rounded-3xl
             border
-            border-gray-200
+            border-medical-border
             bg-white
             shadow-lg
         "
@@ -80,7 +81,7 @@ const MyProfile = () => {
           className="
                 relative
                 overflow-hidden
-                bg-[#312D2D]
+                bg-[#087F8C]
                 px-6
                 pb-24
                 pt-10
@@ -99,7 +100,7 @@ const MyProfile = () => {
                     h-64
                     w-64
                     rounded-full
-                    bg-[#BF6952]/15
+                    bg-[#16A6A1]/20
                     blur-3xl
                 "
           />
@@ -134,7 +135,7 @@ const MyProfile = () => {
                         font-medium
                         uppercase
                         tracking-[0.25em]
-                        text-[#BF6952]
+                        text-[#BDF3EB]
                     "
             >
               My Account
@@ -158,7 +159,7 @@ const MyProfile = () => {
                         max-w-lg
                         text-sm
                         leading-6
-                        text-gray-300
+                        text-white/80
                     "
             >
               Manage your personal information and keep your profile up to date.
@@ -264,7 +265,7 @@ const MyProfile = () => {
                                 rounded-full
                                 border-4
                                 border-white
-                                bg-[#BF6952]
+                                bg-[#087F8C]
                                 shadow-md
                             "
                 >
@@ -340,19 +341,19 @@ const MyProfile = () => {
                                     max-w-md
                                     rounded-xl
                                     border
-                                    border-[#BF6952]/30
-                                    bg-[#BF6952]/5
+                                    border-[#087F8C]/30
+                                    bg-[#087F8C]/5
                                     px-4
                                     py-3
                                     text-center
                                     text-2xl
                                     font-semibold
-                                    text-[#312D2D]
+                                    text-[#183B45]
                                     outline-none
                                     transition-all
-                                    focus:border-[#BF6952]
+                                    focus:border-[#087F8C]
                                     focus:ring-4
-                                    focus:ring-[#BF6952]/10
+                                    focus:ring-[#087F8C]/10
                                 "
                   type="text"
                   onChange={(e) =>
@@ -369,7 +370,7 @@ const MyProfile = () => {
                     className="
                                     text-2xl
                                     font-semibold
-                                    text-[#312D2D]
+                                    text-[#183B45]
                                     sm:text-3xl
                                 "
                   >
@@ -407,8 +408,8 @@ const MyProfile = () => {
               className="
                         rounded-2xl
                         border
-                        border-gray-200
-                        bg-[#FAFAFA]
+                        border-medical-border
+                        bg-[#F4FAFA]
                         p-5
                         shadow-sm
                         sm:p-7
@@ -421,7 +422,7 @@ const MyProfile = () => {
                             items-center
                             gap-3
                             border-b
-                            border-gray-200
+                            border-medical-border
                             pb-4
                         "
               >
@@ -433,10 +434,10 @@ const MyProfile = () => {
                                 items-center
                                 justify-center
                                 rounded-xl
-                                bg-[#BF6952]/10
+                                bg-[#087F8C]/10
                                 text-lg
                                 font-semibold
-                                text-[#BF6952]
+                                text-[#087F8C]
                             "
                 >
                   C
@@ -447,7 +448,7 @@ const MyProfile = () => {
                     className="
                                     text-lg
                                     font-semibold
-                                    text-[#312D2D]
+                                    text-[#183B45]
                                 "
                   >
                     Contact Information
@@ -493,7 +494,7 @@ const MyProfile = () => {
                                     break-all
                                     text-sm
                                     font-medium
-                                    text-[#BF6952]
+                                    text-[#087F8C]
                                 "
                   >
                     {userData.email}
@@ -522,17 +523,17 @@ const MyProfile = () => {
                                             w-full
                                             rounded-xl
                                             border
-                                            border-gray-200
+                                            border-medical-border
                                             bg-white
                                             px-4
                                             py-3
                                             text-sm
-                                            text-[#312D2D]
+                                            text-[#183B45]
                                             outline-none
                                             transition-all
-                                            focus:border-[#BF6952]
+                                            focus:border-[#087F8C]
                                             focus:ring-4
-                                            focus:ring-[#BF6952]/10
+                                            focus:ring-[#087F8C]/10
                                         "
                       type="text"
                       onChange={(e) =>
@@ -584,16 +585,16 @@ const MyProfile = () => {
                                                 w-full
                                                 rounded-xl
                                                 border
-                                                border-gray-200
+                                                border-medical-border
                                                 bg-white
                                                 px-4
                                                 py-3
                                                 text-sm
                                                 outline-none
                                                 transition-all
-                                                focus:border-[#BF6952]
+                                                focus:border-[#087F8C]
                                                 focus:ring-4
-                                                focus:ring-[#BF6952]/10
+                                                focus:ring-[#087F8C]/10
                                             "
                         type="text"
                         placeholder="Address line 1"
@@ -614,16 +615,16 @@ const MyProfile = () => {
                                                 w-full
                                                 rounded-xl
                                                 border
-                                                border-gray-200
+                                                border-medical-border
                                                 bg-white
                                                 px-4
                                                 py-3
                                                 text-sm
                                                 outline-none
                                                 transition-all
-                                                focus:border-[#BF6952]
+                                                focus:border-[#087F8C]
                                                 focus:ring-4
-                                                focus:ring-[#BF6952]/10
+                                                focus:ring-[#087F8C]/10
                                             "
                         type="text"
                         placeholder="Address line 2"
@@ -662,8 +663,8 @@ const MyProfile = () => {
               className="
                         rounded-2xl
                         border
-                        border-gray-200
-                        bg-[#FAFAFA]
+                        border-medical-border
+                        bg-[#F4FAFA]
                         p-5
                         shadow-sm
                         sm:p-7
@@ -676,7 +677,7 @@ const MyProfile = () => {
                             items-center
                             gap-3
                             border-b
-                            border-gray-200
+                            border-medical-border
                             pb-4
                         "
               >
@@ -688,10 +689,10 @@ const MyProfile = () => {
                                 items-center
                                 justify-center
                                 rounded-xl
-                                bg-[#BF6952]/10
+                                bg-[#087F8C]/10
                                 text-lg
                                 font-semibold
-                                text-[#BF6952]
+                                text-[#087F8C]
                             "
                 >
                   I
@@ -702,7 +703,7 @@ const MyProfile = () => {
                     className="
                                     text-lg
                                     font-semibold
-                                    text-[#312D2D]
+                                    text-[#183B45]
                                 "
                   >
                     Basic Information
@@ -749,16 +750,16 @@ const MyProfile = () => {
                                             w-full
                                             rounded-xl
                                             border
-                                            border-gray-200
+                                            border-medical-border
                                             bg-white
                                             px-4
                                             py-3
                                             text-sm
                                             outline-none
                                             transition-all
-                                            focus:border-[#BF6952]
+                                            focus:border-[#087F8C]
                                             focus:ring-4
-                                            focus:ring-[#BF6952]/10
+                                            focus:ring-[#087F8C]/10
                                         "
                       onChange={(e) =>
                         setUserData((prev) => ({
@@ -808,16 +809,16 @@ const MyProfile = () => {
                                             w-full
                                             rounded-xl
                                             border
-                                            border-gray-200
+                                            border-medical-border
                                             bg-white
                                             px-4
                                             py-3
                                             text-sm
                                             outline-none
                                             transition-all
-                                            focus:border-[#BF6952]
+                                            focus:border-[#087F8C]
                                             focus:ring-4
-                                            focus:ring-[#BF6952]/10
+                                            focus:ring-[#087F8C]/10
                                         "
                       type="date"
                       onChange={(e) =>
@@ -899,7 +900,7 @@ const MyProfile = () => {
                 onClick={updateUserProfileData}
                 className="
                                 rounded-full
-                                bg-[#BF6952]
+                                bg-[#087F8C]
                                 px-10
                                 py-3.5
                                 text-sm
@@ -921,18 +922,18 @@ const MyProfile = () => {
                 className="
                                 rounded-full
                                 border
-                                border-[#BF6952]
+                                border-[#087F8C]
                                 bg-white
                                 px-10
                                 py-3.5
                                 text-sm
                                 font-medium
-                                text-[#BF6952]
+                                text-[#087F8C]
                                 shadow-sm
                                 transition-all
                                 duration-300
                                 hover:scale-105
-                                hover:bg-[#BF6952]
+                                hover:bg-[#087F8C]
                                 hover:text-white
                                 hover:shadow-lg
                                 active:scale-95

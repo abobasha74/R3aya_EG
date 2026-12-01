@@ -1,3 +1,4 @@
+
 import { useContext, useState, useRef, useEffect } from "react";
 import { assets } from "../assets/assets";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -95,9 +96,9 @@ return (
       bg-white/95
       backdrop-blur-md
       border
-      border-[#BF6952]/10
+      border-[#087F8C]/10
       rounded-2xl
-      shadow-[0_8px_30px_rgba(0,0,0,0.06)]
+      shadow-[0_8px_30px_rgba(8,127,140,0.06)]
     "
 
   >
@@ -157,11 +158,11 @@ return (
               cursor-pointer
               transition-all
               duration-300
-              hover:bg-[#BF6952]/10
+              hover:bg-[#087F8C]/10
               ${
                 isActive
-                  ? "text-[#BF6952]"
-                  : "hover:text-[#BF6952]"
+                  ? "text-[#087F8C]"
+                  : "hover:text-[#087F8C]"
               }
             `}
 
@@ -178,7 +179,7 @@ return (
                 -translate-x-1/2
                 h-0.5
                 rounded-full
-                bg-[#BF6952]
+                bg-[#087F8C]
                 transition-all
                 duration-300
                 ${
@@ -213,11 +214,11 @@ return (
               cursor-pointer
               transition-all
               duration-300
-              hover:bg-[#BF6952]/10
+              hover:bg-[#087F8C]/10
               ${
                 isActive
-                  ? "text-[#BF6952]"
-                  : "hover:text-[#BF6952]"
+                  ? "text-[#087F8C]"
+                  : "hover:text-[#087F8C]"
               }
             `}
 
@@ -234,7 +235,7 @@ return (
                 -translate-x-1/2
                 h-0.5
                 rounded-full
-                bg-[#BF6952]
+                bg-[#087F8C]
                 transition-all
                 duration-300
                 ${
@@ -269,11 +270,11 @@ return (
               cursor-pointer
               transition-all
               duration-300
-              hover:bg-[#BF6952]/10
+              hover:bg-[#087F8C]/10
               ${
                 isActive
-                  ? "text-[#BF6952]"
-                  : "hover:text-[#BF6952]"
+                  ? "text-[#087F8C]"
+                  : "hover:text-[#087F8C]"
               }
             `}
 
@@ -290,7 +291,7 @@ return (
                 -translate-x-1/2
                 h-0.5
                 rounded-full
-                bg-[#BF6952]
+                bg-[#087F8C]
                 transition-all
                 duration-300
                 ${
@@ -325,11 +326,11 @@ return (
               cursor-pointer
               transition-all
               duration-300
-              hover:bg-[#BF6952]/10
+              hover:bg-[#087F8C]/10
               ${
                 isActive
-                  ? "text-[#BF6952]"
-                  : "hover:text-[#BF6952]"
+                  ? "text-[#087F8C]"
+                  : "hover:text-[#087F8C]"
               }
             `}
 
@@ -346,7 +347,7 @@ return (
                 -translate-x-1/2
                 h-0.5
                 rounded-full
-                bg-[#BF6952]
+                bg-[#087F8C]
                 transition-all
                 duration-300
                 ${
@@ -398,7 +399,7 @@ return (
               cursor-pointer
               transition-all
               duration-300
-              hover:bg-[#BF6952]/10
+              hover:bg-[#087F8C]/10
               focus:outline-none
             "
 
@@ -416,7 +417,7 @@ return (
                 rounded-full
                 object-cover
                 border-2
-                border-[#BF6952]/25
+                border-[#087F8C]/25
               "
 
               src={userData.image}
@@ -494,7 +495,7 @@ return (
                     rounded-2xl
                     bg-white
                     border
-                    border-gray-100
+                    border-[#DCE9E9]
                     shadow-xl
                     flex
                     flex-col
@@ -520,8 +521,8 @@ return (
                       text-gray-600
                       cursor-pointer
                       transition-all
-                      hover:bg-[#BF6952]/10
-                      hover:text-[#BF6952]
+                      hover:bg-[#087F8C]/10
+                      hover:text-[#087F8C]
                     "
 
                   >
@@ -548,8 +549,8 @@ return (
                       text-gray-600
                       cursor-pointer
                       transition-all
-                      hover:bg-[#BF6952]/10
-                      hover:text-[#BF6952]
+                      hover:bg-[#087F8C]/10
+                      hover:text-[#087F8C]
                     "
 
                   >
@@ -604,7 +605,7 @@ return (
           className="
             hidden
             md:block
-            bg-[#BF6952]
+            bg-[#087F8C]
             text-white
             px-7
             py-3
@@ -614,6 +615,7 @@ return (
             transition-all
             duration-300
             hover:scale-105
+            hover:bg-[#066873]
             hover:shadow-lg
             active:scale-95
           "
@@ -736,7 +738,7 @@ return (
               px-6
               py-6
               border-b
-              border-gray-100
+              border-[#DCE9E9]
             "
 
           >
@@ -815,8 +817,8 @@ return (
                     transition-all
                     ${
                       isActive
-                        ? "bg-[#BF6952] text-white"
-                        : "bg-gray-50 text-gray-700 hover:bg-[#BF6952]/10"
+                        ? "bg-[#087F8C] text-white"
+                        : "bg-gray-50 text-gray-700 hover:bg-[#087F8C]/10"
                     }
                   `}
 
@@ -855,8 +857,8 @@ return (
                     transition-all
                     ${
                       isActive
-                        ? "bg-[#BF6952] text-white"
-                        : "bg-gray-50 text-gray-700 hover:bg-[#BF6952]/10"
+                        ? "bg-[#087F8C] text-white"
+                        : "bg-gray-50 text-gray-700 hover:bg-[#087F8C]/10"
                     }
                   `}
 
@@ -895,8 +897,8 @@ return (
                     transition-all
                     ${
                       isActive
-                        ? "bg-[#BF6952] text-white"
-                        : "bg-gray-50 text-gray-700 hover:bg-[#BF6952]/10"
+                        ? "bg-[#087F8C] text-white"
+                        : "bg-gray-50 text-gray-700 hover:bg-[#087F8C]/10"
                     }
                   `}
 
@@ -935,8 +937,8 @@ return (
                     transition-all
                     ${
                       isActive
-                        ? "bg-[#BF6952] text-white"
-                        : "bg-gray-50 text-gray-700 hover:bg-[#BF6952]/10"
+                        ? "bg-[#087F8C] text-white"
+                        : "bg-gray-50 text-gray-700 hover:bg-[#087F8C]/10"
                     }
                   `}
 

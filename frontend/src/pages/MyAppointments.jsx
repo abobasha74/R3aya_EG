@@ -1,3 +1,4 @@
+
 import { useContext, useEffect, useState, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../context/AppContext'
@@ -232,7 +233,7 @@ return (
             gap-4
             rounded-2xl
             border
-            border-gray-200
+            border-[#DCE9E9]
             bg-white
             px-6
             py-6
@@ -248,7 +249,7 @@ return (
                 <p className='
                     text-2xl
                     font-semibold
-                    text-[#312D2D]
+                    text-[#183B45]
                     md:text-3xl
                 '>
 
@@ -259,7 +260,7 @@ return (
                 <p className='
                     mt-2
                     text-sm
-                    text-gray-500
+                    text-[#647A80]
                 '>
 
                     View, manage, pay for, or cancel your appointments.
@@ -272,12 +273,12 @@ return (
             <div className='
                 w-fit
                 rounded-full
-                bg-[#BF6952]/10
+                bg-[#087F8C]/10
                 px-4
                 py-2
                 text-sm
                 font-medium
-                text-[#BF6952]
+                text-[#087F8C]
             '>
 
                 {appointments.length} Appointment
@@ -307,12 +308,12 @@ return (
                         overflow-hidden
                         rounded-2xl
                         border
-                        border-gray-200
+                        border-[#DCE9E9]
                         bg-white
                         shadow-sm
                         transition-all
                         duration-300
-                        hover:border-[#BF6952]/30
+                        hover:border-[#087F8C]/30
                         hover:shadow-lg
                     '
 
@@ -341,7 +342,7 @@ return (
                             <div className='
                                 overflow-hidden
                                 rounded-2xl
-                                bg-[#312D2D]
+                                bg-[#E3F4F3]
                             '>
 
                                 <img
@@ -391,7 +392,7 @@ return (
                                     <p className='
                                         text-xl
                                         font-semibold
-                                        text-[#312D2D]
+                                        text-[#183B45]
                                     '>
 
                                         {item.docData.name}
@@ -403,7 +404,7 @@ return (
                                         mt-1
                                         text-sm
                                         font-medium
-                                        text-[#BF6952]
+                                        text-[#087F8C]
                                     '>
 
                                         {item.docData.speciality}
@@ -463,12 +464,12 @@ return (
 
                                         <span className='
                                             rounded-full
-                                            bg-[#BF6952]/10
+                                            bg-[#087F8C]/10
                                             px-4
                                             py-1.5
                                             text-xs
                                             font-medium
-                                            text-[#BF6952]
+                                            text-[#087F8C]
                                         '>
 
                                             Upcoming
@@ -490,7 +491,7 @@ return (
                                 grid-cols-1
                                 gap-4
                                 border-t
-                                border-gray-100
+                                border-[#DCE9E9]
                                 pt-5
                                 sm:grid-cols-2
                             '>
@@ -503,7 +504,7 @@ return (
                                         font-medium
                                         uppercase
                                         tracking-wide
-                                        text-gray-400
+                                        text-[#8DA1A5]
                                     '>
 
                                         Clinic Address
@@ -515,7 +516,7 @@ return (
                                         mt-1
                                         text-sm
                                         leading-6
-                                        text-gray-600
+                                        text-[#647A80]
                                     '>
 
                                         {item.docData.address.line1}
@@ -536,7 +537,7 @@ return (
                                         font-medium
                                         uppercase
                                         tracking-wide
-                                        text-gray-400
+                                        text-[#8DA1A5]
                                     '>
 
                                         Appointment Date
@@ -548,7 +549,7 @@ return (
                                         mt-1
                                         text-sm
                                         font-medium
-                                        text-[#312D2D]
+                                        text-[#183B45]
                                     '>
 
                                         {slotDateFormat(item.slotDate)}
@@ -559,7 +560,7 @@ return (
                                     <p className='
                                         mt-1
                                         text-sm
-                                        text-gray-500
+                                        text-[#647A80]
                                     '>
 
                                         {item.slotTime}
@@ -593,15 +594,15 @@ return (
                                     className='
                                         rounded-xl
                                         border
-                                        border-[#BF6952]
+                                        border-[#087F8C]
                                         px-4
                                         py-3
                                         text-sm
                                         font-medium
-                                        text-[#BF6952]
+                                        text-[#087F8C]
                                         transition-all
                                         duration-300
-                                        hover:bg-[#BF6952]
+                                        hover:bg-[#087F8C]
                                         hover:text-white
                                     '
 
@@ -626,12 +627,12 @@ return (
                                         justify-center
                                         rounded-xl
                                         border
-                                        border-gray-200
+                                        border-[#DCE9E9]
                                         px-4
                                         py-3
                                         transition-all
                                         duration-300
-                                        hover:bg-gray-50
+                                        hover:bg-[#F4FAFA]
                                     '
 
                                 >
@@ -666,12 +667,12 @@ return (
                                         justify-center
                                         rounded-xl
                                         border
-                                        border-gray-200
+                                        border-[#DCE9E9]
                                         px-4
                                         py-3
                                         transition-all
                                         duration-300
-                                        hover:bg-gray-50
+                                        hover:bg-[#F4FAFA]
                                     '
 
                                 >
@@ -814,7 +815,7 @@ return (
                     rounded-2xl
                     border
                     border-dashed
-                    border-gray-300
+                    border-[#DCE9E9]
                     bg-white
                     px-6
                     py-16
@@ -824,7 +825,7 @@ return (
                     <p className='
                         text-xl
                         font-semibold
-                        text-[#312D2D]
+                        text-[#183B45]
                     '>
 
                         No Appointments Yet
@@ -835,7 +836,7 @@ return (
                     <p className='
                         mt-2
                         text-sm
-                        text-gray-500
+                        text-[#647A80]
                     '>
 
                         Your booked appointments will appear here.

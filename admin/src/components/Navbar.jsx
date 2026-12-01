@@ -1,3 +1,4 @@
+
 import { assets } from '../assets/assets'
 import { DoctorContext } from '../context/DoctorContext'
 import { AdminContext } from '../context/AdminContext'
@@ -23,7 +24,7 @@ aToken && localStorage.removeItem('aToken')
 }
 
 return (
-<div className="sticky top-0 z-50 flex items-center justify-between border-b border-primary/50 bg-white px-4 py-3 shadow-sm sm:px-10">
+<div className="sticky top-0 z-50 flex items-center justify-between border-b border-[#DCE9E9] bg-white px-4 py-3 shadow-sm sm:px-10">
 
   <div className="flex items-center gap-3 text-xs">
 
@@ -34,7 +35,7 @@ return (
       alt="Admin Logo"
     />
 
-    <p className="rounded-full border border-primary/ bg-primary/5 px-3 py-1 font-semibold text-primary shadow-sm transition-all duration-300 hover:bg-primary hover:text-white">
+    <p className="rounded-full border border-[#087F8C] bg-[#E3F4F3] px-3 py-1 font-semibold text-[#087F8C] shadow-sm transition-all duration-300 hover:bg-[#087F8C] hover:text-white">
       {aToken ? 'Admin' : 'Doctor'}
     </p>
 
@@ -42,7 +43,7 @@ return (
 
   <button
     onClick={logout}
-    className="rounded-full bg-primary px-7 py-2.5 text-sm font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-95 sm:px-10"
+    className="rounded-full bg-[#087F8C] px-7 py-2.5 text-sm font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#066873] hover:shadow-lg active:translate-y-0 active:scale-95 sm:px-10"
   >
     Logout
   </button>

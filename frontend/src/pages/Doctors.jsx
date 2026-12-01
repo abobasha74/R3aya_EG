@@ -58,7 +58,7 @@ const Doctors = () => {
             className="
         text-2xl
         font-semibold
-        text-[#312D2D]
+        text-[#183B45]
         sm:text-3xl
       "
           >
@@ -66,7 +66,7 @@ const Doctors = () => {
             <span
               className="
           ml-2
-          text-[#BF6952]
+          text-[#087F8C]
         "
             >
               Doctor
@@ -93,12 +93,12 @@ const Doctors = () => {
           className="
       w-fit
       rounded-full
-      bg-[#BF6952]/10
+      bg-[#087F8C]/10
       px-4
       py-2
       text-sm
       font-medium
-      text-[#BF6952]
+      text-[#087F8C]
     "
         >
           {filterDoc.length} Doctors Available
@@ -137,8 +137,8 @@ const Doctors = () => {
 
         ${
           showFilter
-            ? "border-[#312D2D] bg-[#312D2D] text-white"
-            : "border-gray-200 bg-white text-[#312D2D] hover:border-[#BF6952]"
+            ? "border-[#05545C] bg-[#05545C] text-white"
+            : "border-gray-200 bg-white text-[#183B45] hover:border-[#087F8C]"
         }
       `}
         >
@@ -171,7 +171,7 @@ const Doctors = () => {
         pb-3
         text-base
         font-semibold
-        text-[#312D2D]
+        text-[#183B45]
       "
           >
             Specialities
@@ -201,8 +201,8 @@ const Doctors = () => {
 
             ${
               speciality === "General physician"
-                ? "bg-[#312D2D] font-medium text-[#BF6952]"
-                : "text-gray-600 hover:bg-[#BF6952]/10 hover:text-[#312D2D]"
+                ? "bg-[#05545C] font-medium text-[#E3F4F3]"
+                : "text-gray-600 hover:bg-[#E3F4F3] hover:text-[#183B45]"
             }
           `}
             >
@@ -226,8 +226,8 @@ const Doctors = () => {
 
             ${
               speciality === "Gynecologist"
-                ? "bg-[#312D2D] font-medium text-[#BF6952]"
-                : "text-gray-600 hover:bg-[#BF6952]/10 hover:text-[#312D2D]"
+                ? "bg-[#05545C] font-medium text-[#E3F4F3]"
+                : "text-gray-600 hover:bg-[#E3F4F3] hover:text-[#183B45]"
             }
           `}
             >
@@ -251,8 +251,8 @@ const Doctors = () => {
 
             ${
               speciality === "Dermatologist"
-                ? "bg-[#312D2D] font-medium text-[#BF6952]"
-                : "text-gray-600 hover:bg-[#BF6952]/10 hover:text-[#312D2D]"
+                ? "bg-[#05545C] font-medium text-[#E3F4F3]"
+                : "text-gray-600 hover:bg-[#E3F4F3] hover:text-[#183B45]"
             }
           `}
             >
@@ -276,8 +276,8 @@ const Doctors = () => {
 
             ${
               speciality === "Pediatricians"
-                ? "bg-[#312D2D] font-medium text-[#BF6952]"
-                : "text-gray-600 hover:bg-[#BF6952]/10 hover:text-[#312D2D]"
+                ? "bg-[#05545C] font-medium text-[#E3F4F3]"
+                : "text-gray-600 hover:bg-[#E3F4F3] hover:text-[#183B45]"
             }
           `}
             >
@@ -301,8 +301,8 @@ const Doctors = () => {
 
             ${
               speciality === "Neurologist"
-                ? "bg-[#312D2D] font-medium text-[#BF6952]"
-                : "text-gray-600 hover:bg-[#BF6952]/10 hover:text-[#312D2D]"
+                ? "bg-[#05545C] font-medium text-[#E3F4F3]"
+                : "text-gray-600 hover:bg-[#E3F4F3] hover:text-[#183B45]"
             }
           `}
             >
@@ -326,8 +326,8 @@ const Doctors = () => {
 
             ${
               speciality === "Gastroenterologist"
-                ? "bg-[#312D2D] font-medium text-[#BF6952]"
-                : "text-gray-600 hover:bg-[#BF6952]/10 hover:text-[#312D2D]"
+                ? "bg-[#05545C] font-medium text-[#E3F4F3]"
+                : "text-gray-600 hover:bg-[#E3F4F3] hover:text-[#183B45]"
             }
           `}
             >
@@ -376,7 +376,7 @@ const Doctors = () => {
   transition-all
   duration-500
   hover:-translate-y-2
-  hover:border-[#BF6952]/40
+  hover:border-[#087F8C]/40
   hover:shadow-lg
   ${!item.available ? "opacity-60 cursor-not-allowed" : ""}
 `}
@@ -387,7 +387,7 @@ const Doctors = () => {
                   className="
               relative
               overflow-hidden
-              bg-[#312D2D]
+              bg-[#05545C]
             "
                 >
                   <img
@@ -428,13 +428,13 @@ const Doctors = () => {
                     w-2
                     rounded-full
 
-                    ${item.available ? "bg-green-500" : "bg-gray-400"}
+                    ${item.available ? "bg-[#23865B]" : "bg-gray-400"}
                   `}
                     />
 
                     <span
                       className={
-                        item.available ? "text-green-600" : "text-gray-500"
+                        item.available ? "text-[#23865B]" : "text-gray-500"
                       }
                     >
                       {item.available ? "Available" : "Not Available"}
@@ -453,10 +453,10 @@ const Doctors = () => {
                     className="
                 text-lg
                 font-semibold
-                text-[#312D2D]
+                text-[#183B45]
                 transition-colors
                 duration-300
-                group-hover:text-[#BF6952]
+                group-hover:text-[#087F8C]
               "
                   >
                     {item.name}
@@ -487,7 +487,7 @@ const Doctors = () => {
                       className="
                   text-xs
                   font-medium
-                  text-[#BF6952]
+                  text-[#087F8C]
                 "
                     >
                       View Profile
@@ -496,7 +496,7 @@ const Doctors = () => {
                     <span
                       className="
                   text-base
-                  text-[#BF6952]
+                  text-[#087F8C]
                   transition-transform
                   duration-300
                   group-hover:translate-x-1

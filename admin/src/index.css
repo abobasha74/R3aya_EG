@@ -3,10 +3,20 @@
 @tailwind components;
 @tailwind utilities;
 
-*{
+* {
     font-family: Outfit;
 }
 
-::-webkit-scrollbar{
+body {
+    background-color: #F4FAFA;
+    color: #183B45;
+}
+
+::-webkit-scrollbar {
     display: none;
+}
+
+::selection {
+    background-color: #087F8C;
+    color: #FFFFFF;
 }

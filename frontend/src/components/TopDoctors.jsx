@@ -1,3 +1,4 @@
+
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
@@ -27,7 +28,7 @@ const TopDoctors = () => {
                 text-3xl
                 sm:text-4xl
                 font-semibold
-                text-[#BF6952]
+                text-[#087F8C]
             "
         >
           Top Doctors to Book
@@ -41,7 +42,7 @@ const TopDoctors = () => {
                 text-sm
                 sm:text-base
                 leading-relaxed
-                text-[#5C5C5C]
+                text-[#647A80]
             "
         >
           Simply browse through our extensive list of trusted doctors.
@@ -75,14 +76,14 @@ const TopDoctors = () => {
         overflow-hidden
         rounded-2xl
         border
-        border-gray-200
+        border-[#DCE9E9]
         bg-white
         cursor-pointer
         shadow-sm
         transition-all
         duration-500
         hover:-translate-y-2
-        hover:border-[#BF6952]/40
+        hover:border-[#087F8C]/40
         hover:shadow-xl
         ${!item.available ? "opacity-60 cursor-not-allowed" : ""}
     `}
@@ -93,13 +94,13 @@ const TopDoctors = () => {
               className="
                         relative
                         overflow-hidden
-                        bg-primary
+                        bg-[#E3F4F3]
                     "
             >
               <img
                 className="
                                 w-full
-                                bg-primary
+                                bg-[#E3F4F3]
                                 object-cover
                                 transition-transform
                                 duration-500
@@ -138,7 +139,7 @@ const TopDoctors = () => {
                             text-sm
                             ${
                               item.available
-                                ? "text-green-500"
+                                ? "text-[#23865B]"
                                 : "text-gray-500"
                             }
                         `}
@@ -150,7 +151,7 @@ const TopDoctors = () => {
                                 rounded-full
                                 ${
                                   item.available
-                                    ? "bg-green-500"
+                                    ? "bg-[#23865B]"
                                     : "bg-gray-500"
                                 }
                             `}
@@ -162,7 +163,7 @@ const TopDoctors = () => {
               {/* Doctor Name */}
               <p
                 className="
-                            text-[#262626]
+                            text-[#183B45]
                             text-lg
                             font-semibold
                             truncate
@@ -175,7 +176,7 @@ const TopDoctors = () => {
               <p
                 className="
                             mt-1
-                            text-[#5C5C5C]
+                            text-[#647A80]
                             text-sm
                         "
               >
@@ -195,7 +196,7 @@ const TopDoctors = () => {
         className="
                 mt-10
                 rounded-full
-                bg-[#312D2D]
+                bg-[#05545C]
                 px-12
                 py-3.5
                 text-white
@@ -204,12 +205,12 @@ const TopDoctors = () => {
                 transition-all
                 duration-300
                 hover:scale-105
-                hover:bg-[#BF6952]
+                hover:bg-[#066873]
                 hover:shadow-lg
                 active:scale-95
                 focus:outline-none
                 focus:ring-2
-                focus:ring-[#BF6952]/40
+                focus:ring-[#087F8C]/40
             "
       >
         More Doctors

@@ -1,302 +1,198 @@
-
-import { useNavigate, useParams } from 'react-router-dom'
-import { AppContext } from '../context/AppContext'
-import { assets } from '../assets/assets'
-import RelatedDoctors from '../components/RelatedDoctors'
-import axios from 'axios'
-import {
-    showSuccess,
-    showError,
-    showWarning
-} from '../utils/toastSound'
-import { useContext, useEffect, useState } from 'react'
+import { useNavigate, useParams } from "react-router-dom";
+import { AppContext } from "../context/AppContext";
+import { assets } from "../assets/assets";
+import RelatedDoctors from "../components/RelatedDoctors";
+import axios from "axios";
+import { showSuccess, showError, showWarning } from "../utils/toastSound";
+import { useContext, useEffect, useState } from "react";
 
 const Appointment = () => {
-    const { docId } = useParams()
+  const { docId } = useParams();
 
-    const {
-        doctors,
-        currencySymbol,
-        backendUrl,
-        token,
-        getDoctosData
-    } = useContext(AppContext)
+  const { doctors, currencySymbol, backendUrl, token, getDoctosData } =
+    useContext(AppContext);
 
-    const daysOfWeek = [
-        'SUN',
-        'MON',
-        'TUE',
-        'WED',
-        'THU',
-        'FRI',
-        'SAT'
-    ]
+  const daysOfWeek = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
 
-    const [docInfo, setDocInfo] = useState(false)
-    const [docSlots, setDocSlots] = useState([])
-    const [slotIndex, setSlotIndex] = useState(0)
-    const [slotTime, setSlotTime] = useState('')
+  const [docInfo, setDocInfo] = useState(false);
+  const [docSlots, setDocSlots] = useState([]);
+  const [slotIndex, setSlotIndex] = useState(0);
+  const [slotTime, setSlotTime] = useState("");
 
-    const navigate = useNavigate()
+  const navigate = useNavigate();
 
-    // =========================
-    // Get Doctor Information
-    // =========================
+  // =========================
+  // Get Doctor Information
+  // =========================
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const fetchDocInfo = async () => {
+    const doctor = doctors.find((doc) => doc._id === docId);
+
+    setDocInfo(doctor);
+  };
+
+  // =========================
+  // Get Available Slots
+  // =========================
+
+  const getAvailableSolts = async () => {
+    setDocSlots([]);
+
+    let today = new Date();
+
+    for (let i = 0; i < 7; i++) {
+      let currentDate = new Date(today);
+
+      currentDate.setDate(today.getDate() + i);
+
+      let endTime = new Date();
+
+      endTime.setDate(today.getDate() + i);
+
+      endTime.setHours(21, 0, 0, 0);
+
+      if (today.getDate() === currentDate.getDate()) {
+        currentDate.setHours(
+          currentDate.getHours() > 10 ? currentDate.getHours() + 1 : 10,
+        );
+
+        currentDate.setMinutes(currentDate.getMinutes() > 30 ? 30 : 0);
+      } else {
+        currentDate.setHours(10);
+        currentDate.setMinutes(0);
+      }
+
+      let timeSlots = [];
+
+      while (currentDate < endTime) {
+        let formattedTime = currentDate.toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        let day = currentDate.getDate();
+
+        let month = currentDate.getMonth() + 1;
+
+        let year = currentDate.getFullYear();
+
+        const slotDate = day + "_" + month + "_" + year;
+
+        const slotTime = formattedTime;
+
+        const isSlotAvailable =
+          docInfo.slots_booked[slotDate] &&
+          docInfo.slots_booked[slotDate].includes(slotTime)
+            ? false
+            : true;
+
+        if (isSlotAvailable) {
+          timeSlots.push({
+            datetime: new Date(currentDate),
+            time: formattedTime,
+          });
+        }
+
+        currentDate.setMinutes(currentDate.getMinutes() + 30);
+      }
+
+      setDocSlots((prev) => [...prev, timeSlots]);
+    }
+  };
+
+  // =========================
+  // Book Appointment
+  // =========================
+
+  const bookAppointment = async () => {
+    // Doctor is unavailable
+    if (!docInfo.available) {
+      showWarning("This doctor is currently unavailable");
+
+      return;
+    }
+
+    if (!token) {
+      showWarning("Login to book appointment");
+
+      return navigate("/login");
+    }
+
+    if (!slotTime) {
+      showWarning("Please select a time");
+
+      return;
+    }
+
+    const date = docSlots[slotIndex][0].datetime;
+
+    let day = date.getDate();
+
+    let month = date.getMonth() + 1;
+
+    let year = date.getFullYear();
+
+    const slotDate = day + "_" + month + "_" + year;
+
+    try {
+      const { data } = await axios.post(
+        backendUrl + "/api/user/book-appointment",
+        {
+          docId,
+          slotDate,
+          slotTime,
+        },
+        {
+          headers: {
+            token,
+          },
+        },
+      );
+
+      if (data.success) {
+        showSuccess(data.message);
+
+        getDoctosData();
+
+        navigate("/my-appointments");
+      } else {
+        showError(data.message);
+      }
+    } catch (error) {
+      console.log(error);
+
+      showError(error.message);
+    }
+  };
+
+  // =========================
+  // Effects
+  // =========================
+
+  useEffect(() => {
+    if (doctors.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      fetchDocInfo();
+    }
+  }, [doctors, docId, fetchDocInfo]);
+
+  useEffect(() => {
+    if (docInfo) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      getAvailableSolts();
+    }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    const fetchDocInfo = async () => {
-        const doctor = doctors.find(
-            (doc) => doc._id === docId
-        )
+  }, [docInfo]);
 
-        setDocInfo(doctor)
-    }
+  // =========================
+  // UI
+  // =========================
 
-    // =========================
-    // Get Available Slots
-    // =========================
-
-    const getAvailableSolts = async () => {
-        setDocSlots([])
-
-        let today = new Date()
-
-        for (let i = 0; i < 7; i++) {
-            let currentDate = new Date(today)
-
-            currentDate.setDate(
-                today.getDate() + i
-            )
-
-            let endTime = new Date()
-
-            endTime.setDate(
-                today.getDate() + i
-            )
-
-            endTime.setHours(
-                21,
-                0,
-                0,
-                0
-            )
-
-            if (
-                today.getDate() ===
-                currentDate.getDate()
-            ) {
-                currentDate.setHours(
-                    currentDate.getHours() > 10
-                        ? currentDate.getHours() + 1
-                        : 10
-                )
-
-                currentDate.setMinutes(
-                    currentDate.getMinutes() > 30
-                        ? 30
-                        : 0
-                )
-            } else {
-                currentDate.setHours(10)
-                currentDate.setMinutes(0)
-            }
-
-            let timeSlots = []
-
-            while (currentDate < endTime) {
-                let formattedTime =
-                    currentDate.toLocaleTimeString(
-                        [],
-                        {
-                            hour: '2-digit',
-                            minute: '2-digit'
-                        }
-                    )
-
-                let day =
-                    currentDate.getDate()
-
-                let month =
-                    currentDate.getMonth() + 1
-
-                let year =
-                    currentDate.getFullYear()
-
-                const slotDate =
-                    day +
-                    '_' +
-                    month +
-                    '_' +
-                    year
-
-                const slotTime =
-                    formattedTime
-
-                const isSlotAvailable =
-                    docInfo.slots_booked[
-                        slotDate
-                    ] &&
-                    docInfo.slots_booked[
-                        slotDate
-                    ].includes(
-                        slotTime
-                    )
-                        ? false
-                        : true
-
-                if (isSlotAvailable) {
-                    timeSlots.push({
-                        datetime:
-                            new Date(
-                                currentDate
-                            ),
-                        time:
-                            formattedTime
-                    })
-                }
-
-                currentDate.setMinutes(
-                    currentDate.getMinutes() + 30
-                )
-            }
-
-            setDocSlots(
-                (prev) => [
-                    ...prev,
-                    timeSlots
-                ]
-            )
-        }
-    }
-
-    // =========================
-    // Book Appointment
-    // =========================
-
-    const bookAppointment = async () => {
-        // Doctor is unavailable
-        if (!docInfo.available) {
-            showWarning(
-
-                'This doctor is currently unavailable'
-            )
-
-            return
-        }
-
-        if (!token) {
-            showWarning(
-                'Login to book appointment'
-            )
-
-            return navigate(
-                '/login'
-            )
-        }
-
-        if (!slotTime) {
-            showWarning(
-                'Please select a time'
-            )
-
-            return
-        }
-
-        const date =
-            docSlots[
-                slotIndex
-            ][0].datetime
-
-        let day =
-            date.getDate()
-
-        let month =
-            date.getMonth() + 1
-
-        let year =
-            date.getFullYear()
-
-        const slotDate =
-            day +
-            '_' +
-            month +
-            '_' +
-            year
-
-        try {
-            const { data } =
-                await axios.post(
-                    backendUrl +
-                    '/api/user/book-appointment',
-                    {
-                        docId,
-                        slotDate,
-                        slotTime
-                    },
-                    {
-                        headers: {
-                            token
-                        }
-                    }
-                )
-
-            if (data.success) {
-                showSuccess(
-                    data.message
-                )
-
-                getDoctosData()
-
-                navigate(
-                    '/my-appointments'
-                )
-            } else {
-                showError(
-                    data.message
-                )
-            }
-        } catch (error) {
-            console.log(error)
-
-            showError(
-                error.message
-            )
-        }
-    }
-
-    // =========================
-    // Effects
-    // =========================
-
-    useEffect(() => {
-        if (
-            doctors.length > 0
-        ) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            fetchDocInfo()
-        }
-    }, [
-        doctors,
-        docId,
-        fetchDocInfo
-    ])
-
-    useEffect(() => {
-        if (docInfo) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            getAvailableSolts()
-        }
-
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [docInfo])
-
-    // =========================
-    // UI
-    // =========================
-
-    return docInfo ? (
-        <main
-            className="
+  return docInfo ? (
+    <main
+      className="
                 mx-auto
                 w-full
                 max-w-7xl
@@ -306,44 +202,40 @@ const Appointment = () => {
                 lg:px-8
                 lg:py-12
             "
-        >
-
-            {/* =====================
+    >
+      {/* =====================
                 Doctor Details
             ===================== */}
 
-            <section
-                className="
+      <section
+        className="
                     overflow-hidden
                     rounded-3xl
                     border
-                    border-gray-200
+                    border-[#DCE9E9]
                     bg-white
                     shadow-sm
                 "
-            >
-
-                <div
-                    className="
+      >
+        <div
+          className="
                         grid
                         lg:grid-cols-[350px_1fr]
                     "
-                >
+        >
+          {/* Doctor Image */}
 
-                    {/* Doctor Image */}
-
-                    <div
-                        className="
+          <div
+            className="
                             relative
                             min-h-[380px]
                             overflow-hidden
-                            bg-[#312D2D]
+                            bg-[#183B45]
                             sm:min-h-[450px]
                         "
-                    >
-
-                        <img
-                            className="
+          >
+            <img
+              className="
                                 absolute
                                 inset-0
                                 h-full
@@ -351,16 +243,12 @@ const Appointment = () => {
                                 object-cover
                                 object-top
                             "
-                            src={
-                                docInfo.image
-                            }
-                            alt={
-                                docInfo.name
-                            }
-                        />
+              src={docInfo.image}
+              alt={docInfo.name}
+            />
 
-                        <div
-                            className="
+            <div
+              className="
                                 absolute
                                 inset-x-0
                                 bottom-0
@@ -369,12 +257,12 @@ const Appointment = () => {
                                 from-black/70
                                 to-transparent
                             "
-                        />
+            />
 
-                        {/* Availability */}
+            {/* Availability */}
 
-                        <div
-                            className={`
+            <div
+              className={`
                                 absolute
                                 left-5
                                 top-5
@@ -389,71 +277,64 @@ const Appointment = () => {
                                 shadow-lg
 
                                 ${
-                                    docInfo.available
-                                        ? `
-                                            bg-green-500
+                                  docInfo.available
+                                    ? `
+                                            bg-[#23865B]
                                             text-white
                                         `
-                                        : `
-                                            bg-red-500
+                                    : `
+                                            bg-[#D9534F]
                                             text-white
                                         `
                                 }
                             `}
-                        >
-
-                            <span
-                                className="
+            >
+              <span
+                className="
                                     h-2
                                     w-2
                                     rounded-full
                                     bg-white
                                 "
-                            />
+              />
 
-                            {docInfo.available
-                                ? 'Available Now'
-                                : 'Currently Unavailable'}
+              {docInfo.available ? "Available Now" : "Currently Unavailable"}
+            </div>
 
-                        </div>
-
-                        <div
-                            className="
+            <div
+              className="
                                 absolute
                                 bottom-6
                                 left-6
                                 right-6
                             "
-                        >
-
-                            <p
-                                className="
+            >
+              <p
+                className="
                                     text-2xl
                                     font-semibold
                                     text-white
                                 "
-                            >
-                                {docInfo.name}
-                            </p>
+              >
+                {docInfo.name}
+              </p>
 
-                            <p
-                                className="
+              <p
+                className="
                                     mt-1
                                     text-sm
                                     text-white/80
                                 "
-                            >
-                                {docInfo.speciality}
-                            </p>
+              >
+                {docInfo.speciality}
+              </p>
+            </div>
+          </div>
 
-                        </div>
+          {/* Doctor Information */}
 
-                    </div>
-
-                    {/* Doctor Information */}
-
-                    <div
-                        className="
+          <div
+            className="
                             flex
                             flex-col
                             justify-center
@@ -461,10 +342,9 @@ const Appointment = () => {
                             sm:p-8
                             lg:p-12
                         "
-                    >
-
-                        <div
-                            className="
+          >
+            <div
+              className="
                                 flex
                                 flex-col
                                 gap-5
@@ -472,208 +352,179 @@ const Appointment = () => {
                                 sm:items-start
                                 sm:justify-between
                             "
-                        >
-
-                            <div>
-
-                                <div
-                                    className="
+            >
+              <div>
+                <div
+                  className="
                                         flex
                                         items-center
                                         gap-2
                                     "
-                                >
-
-                                    <h1
-                                        className="
+                >
+                  <h1
+                    className="
                                             text-3xl
                                             font-semibold
-                                            text-[#312D2D]
+                                            text-[#183B45]
                                             sm:text-4xl
                                         "
-                                    >
-                                        {docInfo.name}
-                                    </h1>
+                  >
+                    {docInfo.name}
+                  </h1>
 
-                                    <img
-                                        className="
+                  <img
+                    className="
                                             h-5
                                             w-5
                                         "
-                                        src={
-                                            assets.verified_icon
-                                        }
-                                        alt="Verified"
-                                    />
+                    src={assets.verified_icon}
+                    alt="Verified"
+                  />
+                </div>
 
-                                </div>
-
-                                <p
-                                    className="
+                <p
+                  className="
                                         mt-3
                                         text-sm
-                                        text-gray-500
+                                        text-[#647A80]
                                         sm:text-base
                                     "
-                                >
-                                    {docInfo.degree}
+                >
+                  {docInfo.degree}
 
-                                    <span
-                                        className="
+                  <span
+                    className="
                                             mx-2
-                                            text-[#BF6952]
+                                            text-[#087F8C]
                                         "
-                                    >
-                                        •
-                                    </span>
+                  >
+                    •
+                  </span>
 
-                                    {
-                                        docInfo.speciality
-                                    }
+                  {docInfo.speciality}
+                </p>
+              </div>
 
-                                </p>
-
-                            </div>
-
-                            <span
-                                className="
+              <span
+                className="
                                     w-fit
                                     rounded-full
                                     border
-                                    border-[#BF6952]/30
-                                    bg-[#BF6952]/10
+                                    border-[#087F8C]/30
+                                    bg-[#087F8C]/10
                                     px-4
                                     py-2
                                     text-xs
                                     font-medium
-                                    text-[#BF6952]
+                                    text-[#087F8C]
                                 "
-                            >
-                                {
-                                    docInfo.experience
-                                }
-                            </span>
+              >
+                {docInfo.experience}
+              </span>
+            </div>
 
-                        </div>
-
-                        <div
-                            className="
+            <div
+              className="
                                 my-8
                                 h-px
                                 bg-gray-100
                             "
-                        />
+            />
 
-                        {/* About */}
+            {/* About */}
 
-                        <div>
-
-                            <div
-                                className="
+            <div>
+              <div
+                className="
                                     flex
                                     items-center
                                     gap-2
                                 "
-                            >
-
-                                <p
-                                    className="
+              >
+                <p
+                  className="
                                         text-sm
                                         font-semibold
-                                        text-[#312D2D]
+                                        text-[#183B45]
                                     "
-                                >
-                                    About the Doctor
-                                </p>
+                >
+                  About the Doctor
+                </p>
 
-                                <img
-                                    className="
+                <img
+                  className="
                                         h-3.5
                                         w-3.5
                                     "
-                                    src={
-                                        assets.info_icon
-                                    }
-                                    alt="Info"
-                                />
+                  src={assets.info_icon}
+                  alt="Info"
+                />
+              </div>
 
-                            </div>
-
-                            <p
-                                className="
+              <p
+                className="
                                     mt-3
                                     max-w-3xl
                                     text-sm
                                     leading-7
-                                    text-gray-500
+                                    text-[#647A80]
                                 "
-                            >
-                                {
-                                    docInfo.about
-                                }
-                            </p>
+              >
+                {docInfo.about}
+              </p>
+            </div>
 
-                        </div>
+            {/* Fee */}
 
-                        {/* Fee */}
-
-                        <div
-                            className="
+            <div
+              className="
                                 mt-8
                                 flex
                                 items-center
                                 justify-between
                                 rounded-2xl
                                 border
-                                border-[#BF6952]/20
-                                bg-[#BF6952]/5
+                                border-[#087F8C]/20
+                                bg-[#087F8C]/5
                                 px-5
                                 py-4
                             "
-                        >
-
-                            <div>
-
-                                <p
-                                    className="
+            >
+              <div>
+                <p
+                  className="
                                         text-xs
-                                        text-gray-500
+                                        text-[#647A80]
                                     "
-                                >
-                                    Appointment Fee
-                                </p>
+                >
+                  Appointment Fee
+                </p>
 
-                                <p
-                                    className="
+                <p
+                  className="
                                         mt-1
                                         text-xl
                                         font-semibold
-                                        text-[#312D2D]
+                                        text-[#183B45]
                                     "
-                                >
-                                    {
-                                        docInfo.fees
-                                    }
+                >
+                  {docInfo.fees}
 
-                                    <span
-                                        className="
+                  <span
+                    className="
                                             ml-2
                                             text-sm
                                             font-medium
-                                            text-[#BF6952]
+                                            text-[#087F8C]
                                         "
-                                    >
-                                        {
-                                            currencySymbol
-                                        }
-                                    </span>
+                  >
+                    {currencySymbol}
+                  </span>
+                </p>
+              </div>
 
-                                </p>
-
-                            </div>
-
-                            <div
-                                className={`
+              <div
+                className={`
                                     rounded-full
                                     px-4
                                     py-2
@@ -681,53 +532,44 @@ const Appointment = () => {
                                     font-medium
 
                                     ${
-                                        docInfo.available
-                                            ? `
-                                                bg-green-100
-                                                text-green-700
+                                      docInfo.available
+                                        ? `
+                                                bg-[#EAF8F6]
+                                                text-[#23865B]
                                             `
-                                            : `
-                                                bg-red-100
-                                                text-red-700
+                                        : `
+                                                bg-[#D9534F]/10
+                                                text-[#D9534F]
                                             `
                                     }
                                 `}
-                            >
+              >
+                {docInfo.available ? "Available" : "Unavailable"}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                                {docInfo.available
-                                    ? 'Available'
-                                    : 'Unavailable'}
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            {/* =====================
+      {/* =====================
                 Booking Section
             ===================== */}
 
-            <section
-                className="
+      <section
+        className="
                     mt-8
                     rounded-3xl
                     border
-                    border-gray-200
+                    border-[#DCE9E9]
                     bg-white
                     p-5
                     shadow-sm
                     sm:p-8
                     lg:p-10
                 "
-            >
-
-                <div
-                    className="
+      >
+        <div
+          className="
                         flex
                         flex-col
                         gap-3
@@ -735,105 +577,81 @@ const Appointment = () => {
                         sm:items-center
                         sm:justify-between
                     "
-                >
-
-                    <div>
-
-                        <h2
-                            className="
+        >
+          <div>
+            <h2
+              className="
                                 text-2xl
                                 font-semibold
-                                text-[#312D2D]
+                                text-[#183B45]
                             "
-                        >
-                            Book Your Appointment
-                        </h2>
+            >
+              Book Your Appointment
+            </h2>
 
-                        <p
-                            className="
+            <p
+              className="
                                 mt-1
                                 text-sm
-                                text-gray-500
+                                text-[#647A80]
                             "
-                        >
-                            Select a suitable date
-                            and time.
-                        </p>
+            >
+              Select a suitable date and time.
+            </p>
+          </div>
 
-                    </div>
-
-                    {slotTime && (
-                        <span
-                            className="
+          {slotTime && (
+            <span
+              className="
                                 w-fit
                                 rounded-full
-                                bg-[#BF6952]/10
+                                bg-[#087F8C]/10
                                 px-4
                                 py-2
                                 text-xs
                                 font-medium
-                                text-[#BF6952]
+                                text-[#087F8C]
                             "
-                        >
-                            Selected:
-                            {' '}
-                            {
-                                slotTime.toLowerCase()
-                            }
-                        </span>
-                    )}
+            >
+              Selected: {slotTime.toLowerCase()}
+            </span>
+          )}
+        </div>
 
-                </div>
+        {/* Dates */}
 
-                {/* Dates */}
-
-                <div className="mt-8">
-
-                    <p
-                        className="
+        <div className="mt-8">
+          <p
+            className="
                             mb-4
                             text-sm
                             font-semibold
-                            text-[#312D2D]
+                            text-[#183B45]
                         "
-                    >
-                        Select a Date
-                    </p>
+          >
+            Select a Date
+          </p>
 
-                    <div
-                        className="
+          <div
+            className="
                             flex
                             gap-3
                             overflow-x-auto
                             pb-3
                         "
-                    >
+          >
+            {docSlots.length > 0 &&
+              docSlots.map((item, index) => (
+                <button
+                  type="button"
+                  key={index}
+                  disabled={!docInfo.available}
+                  onClick={() => {
+                    setSlotIndex(index);
 
-                        {
-                            docSlots.length > 0 &&
-                            docSlots.map(
-                                (
-                                    item,
-                                    index
-                                ) => (
-                                    <button
-                                        type="button"
-                                        key={
-                                            index
-                                        }
-                                        disabled={
-                                            !docInfo.available
-                                        }
-                                        onClick={() => {
-                                            setSlotIndex(
-                                                index
-                                            )
-
-                                            setSlotTime(
-                                                ''
-                                            )
-                                        }}
-                                        className={`
+                    setSlotTime("");
+                  }}
+                  className={`
                                             min-w-[82px]
                                             rounded-2xl
                                             border
@@ -844,126 +662,87 @@ const Appointment = () => {
                                             duration-300
 
                                             ${
-                                                slotIndex ===
-                                                index
-                                                    ? `
-                                                        border-[#312D2D]
-                                                        bg-[#312D2D]
+                                              slotIndex === index
+                                                ? `
+                                                        border-[#183B45]
+                                                        bg-[#183B45]
                                                         text-white
                                                         shadow-md
                                                     `
-                                                    : `
-                                                        border-gray-200
+                                                : `
+                                                        border-[#DCE9E9]
                                                         bg-white
-                                                        text-gray-500
-                                                        hover:border-[#BF6952]/50
+                                                        text-[#647A80]
+                                                        hover:border-[#087F8C]/50
                                                     `
                                             }
 
                                             ${
-                                                !docInfo.available
-                                                    ? `
+                                              !docInfo.available
+                                                ? `
                                                         cursor-not-allowed
                                                         opacity-50
                                                     `
-                                                    : `
+                                                : `
                                                         cursor-pointer
                                                     `
                                             }
                                         `}
-                                    >
-
-                                        <p
-                                            className="
+                >
+                  <p
+                    className="
                                                 text-[11px]
                                                 font-medium
                                             "
-                                        >
-                                            {
-                                                daysOfWeek[
-                                                    (
-                                                        new Date()
-                                                            .getDay() +
-                                                        index
-                                                    ) % 7
-                                                ]
-                                            }
-                                        </p>
+                  >
+                    {daysOfWeek[(new Date().getDay() + index) % 7]}
+                  </p>
 
-                                        <p
-                                            className="
+                  <p
+                    className="
                                                 mt-1
                                                 text-xl
                                                 font-semibold
                                             "
-                                        >
-                                            {
-                                                new Date(
-                                                    new Date()
-                                                        .setDate(
-                                                            new Date()
-                                                                .getDate() +
-                                                            index
-                                                        )
-                                                ).getDate()
-                                            }
-                                        </p>
+                  >
+                    {new Date(
+                      new Date().setDate(new Date().getDate() + index),
+                    ).getDate()}
+                  </p>
+                </button>
+              ))}
+          </div>
+        </div>
 
-                                    </button>
-                                )
-                            )
-                        }
+        {/* Times */}
 
-                    </div>
-
-                </div>
-
-                {/* Times */}
-
-                <div className="mt-8">
-
-                    <p
-                        className="
+        <div className="mt-8">
+          <p
+            className="
                             mb-4
                             text-sm
                             font-semibold
-                            text-[#312D2D]
+                            text-[#183B45]
                         "
-                    >
-                        Select a Time
-                    </p>
+          >
+            Select a Time
+          </p>
 
-                    <div
-                        className="
+          <div
+            className="
                             flex
                             flex-wrap
                             gap-3
                         "
-                    >
-
-                        {
-                            docSlots.length > 0 &&
-                            docSlots[
-                                slotIndex
-                            ].map(
-                                (
-                                    item,
-                                    index
-                                ) => (
-                                    <button
-                                        type="button"
-                                        key={
-                                            index
-                                        }
-                                        disabled={
-                                            !docInfo.available
-                                        }
-                                        onClick={() =>
-                                            setSlotTime(
-                                                item.time
-                                            )
-                                        }
-                                        className={`
+          >
+            {docSlots.length > 0 &&
+              docSlots[slotIndex].map((item, index) => (
+                <button
+                  type="button"
+                  key={index}
+                  disabled={!docInfo.available}
+                  onClick={() => setSlotTime(item.time)}
+                  className={`
                                             rounded-xl
                                             border
                                             px-5
@@ -973,65 +752,52 @@ const Appointment = () => {
                                             duration-300
 
                                             ${
-                                                item.time ===
-                                                slotTime
-                                                    ? `
-                                                        border-[#BF6952]
-                                                        bg-[#BF6952]
+                                              item.time === slotTime
+                                                ? `
+                                                        border-[#087F8C]
+                                                        bg-[#087F8C]
                                                         text-white
                                                     `
-                                                    : `
-                                                        border-gray-200
+                                                : `
+                                                        border-[#DCE9E9]
                                                         bg-white
-                                                        text-gray-500
-                                                        hover:border-[#BF6952]/50
+                                                        text-[#647A80]
+                                                        hover:border-[#087F8C]/50
                                                     `
                                             }
 
                                             ${
-                                                !docInfo.available
-                                                    ? `
+                                              !docInfo.available
+                                                ? `
                                                         cursor-not-allowed
                                                         opacity-50
                                                     `
-                                                    : `
+                                                : `
                                                         cursor-pointer
                                                     `
                                             }
                                         `}
-                                    >
-                                        {
-                                            item.time
-                                                .toLowerCase()
-                                        }
-                                    </button>
-                                )
-                            )
-                        }
+                >
+                  {item.time.toLowerCase()}
+                </button>
+              ))}
+          </div>
+        </div>
 
-                    </div>
+        {/* Button */}
 
-                </div>
-
-                {/* Button */}
-
-                <div
-                    className="
+        <div
+          className="
                         mt-9
                         border-t
                         border-gray-100
                         pt-7
                     "
-                >
-
-                    <button
-                        onClick={
-                            bookAppointment
-                        }
-                        disabled={
-                            !docInfo.available
-                        }
-                        className={`
+        >
+          <button
+            onClick={bookAppointment}
+            disabled={!docInfo.available}
+            className={`
                             w-full
                             rounded-xl
                             px-8
@@ -1045,65 +811,49 @@ const Appointment = () => {
                             sm:min-w-[280px]
 
                             ${
-                                docInfo.available
-                                    ? `
-                                        bg-[#BF6952]
+                              docInfo.available
+                                ? `
+                                        bg-[#087F8C]
                                         shadow-md
                                         hover:-translate-y-0.5
-                                        hover:bg-[#a95743]
+                                        hover:bg-[#066873]
                                         hover:shadow-lg
                                     `
-                                    : `
+                                : `
                                         cursor-not-allowed
                                         bg-gray-400
                                     `
                             }
                         `}
-                    >
+          >
+            {docInfo.available
+              ? "Book an Appointment"
+              : "Doctor is Unavailable"}
+          </button>
 
-                        {
-                            docInfo.available
-                                ? 'Book an Appointment'
-                                : 'Doctor is Unavailable'
-                        }
-
-                    </button>
-
-                    <p
-                        className="
+          <p
+            className="
                             mt-3
                             text-xs
                             text-gray-400
                         "
-                    >
-                        {
-                            docInfo.available
-                                ? 'Please select a date and time before booking.'
-                                : 'This doctor is currently unavailable for appointments.'
-                        }
-                    </p>
+          >
+            {docInfo.available
+              ? "Please select a date and time before booking."
+              : "This doctor is currently unavailable for appointments."}
+          </p>
+        </div>
+      </section>
 
-                </div>
-
-            </section>
-
-            {/* =====================
+      {/* =====================
                 Related Doctors
             ===================== */}
 
-            <div className="mt-12">
+      <div className="mt-12">
+        <RelatedDoctors speciality={docInfo.speciality} docId={docId} />
+      </div>
+    </main>
+  ) : null;
+};
 
-                <RelatedDoctors
-                    speciality={
-                        docInfo.speciality
-                    }
-                    docId={docId}
-                />
-
-            </div>
-
-        </main>
-    ) : null
-}
-
-export default Appointment
+export default Appointment;

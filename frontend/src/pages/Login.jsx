@@ -4,6 +4,7 @@ import { showSuccess, showError } from "../utils/toastSound";
 import { useNavigate } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
 import { assets } from "../assets/assets";
+
 const Login = () => {
   const [state, setState] = useState("Sign Up");
 
@@ -89,7 +90,7 @@ const Login = () => {
     h-64
     w-64
     rounded-full
-    bg-[#BF6952]/10
+    bg-[#087F8C]/10
     blur-3xl
   "
       />
@@ -103,7 +104,7 @@ const Login = () => {
     h-72
     w-72
     rounded-full
-    bg-[#312D2D]/10
+    bg-[#16A6A1]/10
     blur-3xl
   "
       />
@@ -118,7 +119,7 @@ const Login = () => {
       overflow-hidden
       rounded-3xl
       border
-      border-gray-200
+      border-[#DCE9E9]
       bg-white
       shadow-xl
     "
@@ -129,7 +130,7 @@ const Login = () => {
           className="
       relative
       overflow-hidden
-      bg-[#312D2D]
+      bg-[#087F8C]
       px-7
       py-9
       text-center
@@ -144,7 +145,7 @@ const Login = () => {
         h-36
         w-36
         rounded-full
-        bg-[#BF6952]/20
+        bg-[#16A6A1]/20
       "
           />
 
@@ -205,7 +206,7 @@ const Login = () => {
           max-w-xs
           text-sm
           leading-6
-          text-gray-300
+          text-[#E3F4F3]
         "
             >
               {state === "Sign Up"
@@ -237,7 +238,7 @@ const Login = () => {
               block
               text-sm
               font-medium
-              text-[#312D2D]
+              text-[#183B45]
             "
               >
                 Full Name
@@ -250,20 +251,20 @@ const Login = () => {
                 w-full
                 rounded-xl
                 border
-                border-gray-200
-                bg-gray-50
+                border-[#DCE9E9]
+                bg-[#F4FAFA]
                 px-4
                 py-3
                 text-sm
-                text-[#312D2D]
+                text-[#183B45]
                 outline-none
                 transition-all
                 duration-300
-                placeholder:text-gray-400
-                focus:border-[#BF6952]
+                placeholder:text-[#8DA1A5]
+                focus:border-[#087F8C]
                 focus:bg-white
                 focus:ring-4
-                focus:ring-[#BF6952]/10
+                focus:ring-[#087F8C]/10
               "
                 type="text"
                 placeholder="Enter your full name"
@@ -281,7 +282,7 @@ const Login = () => {
           block
           text-sm
           font-medium
-          text-[#312D2D]
+          text-[#183B45]
         "
             >
               Email Address
@@ -294,20 +295,20 @@ const Login = () => {
             w-full
             rounded-xl
             border
-            border-gray-200
-            bg-gray-50
+            border-[#DCE9E9]
+            bg-[#F4FAFA]
             px-4
             py-3
             text-sm
-            text-[#312D2D]
+            text-[#183B45]
             outline-none
             transition-all
             duration-300
-            placeholder:text-gray-400
-            focus:border-[#BF6952]
+            placeholder:text-[#8DA1A5]
+            focus:border-[#087F8C]
             focus:bg-white
             focus:ring-4
-            focus:ring-[#BF6952]/10
+            focus:ring-[#087F8C]/10
           "
               type="email"
               placeholder="Enter your email"
@@ -324,7 +325,7 @@ const Login = () => {
           block
           text-sm
           font-medium
-          text-[#312D2D]
+          text-[#183B45]
         "
             >
               Password
@@ -337,20 +338,20 @@ const Login = () => {
             w-full
             rounded-xl
             border
-            border-gray-200
-            bg-gray-50
+            border-[#DCE9E9]
+            bg-[#F4FAFA]
             px-4
             py-3
             text-sm
-            text-[#312D2D]
+            text-[#183B45]
             outline-none
             transition-all
             duration-300
-            placeholder:text-gray-400
-            focus:border-[#BF6952]
+            placeholder:text-[#8DA1A5]
+            focus:border-[#087F8C]
             focus:bg-white
             focus:ring-4
-            focus:ring-[#BF6952]/10
+            focus:ring-[#087F8C]/10
           "
               type="password"
               placeholder="Enter your password"
@@ -366,7 +367,7 @@ const Login = () => {
           mt-2
           w-full
           rounded-xl
-          bg-[#BF6952]
+          bg-[#087F8C]
           py-3.5
           text-base
           font-medium
@@ -375,7 +376,7 @@ const Login = () => {
           transition-all
           duration-300
           hover:-translate-y-0.5
-          hover:bg-[#a95743]
+          hover:bg-[#066873]
           hover:shadow-lg
           active:translate-y-0
           active:scale-[0.98]
@@ -391,7 +392,7 @@ const Login = () => {
               className="
             text-center
             text-sm
-            text-gray-500
+            text-[#647A80]
           "
             >
               Already have an account?
@@ -401,9 +402,9 @@ const Login = () => {
                 ml-1
                 cursor-pointer
                 font-medium
-                text-[#BF6952]
+                text-[#087F8C]
                 transition-colors
-                hover:text-[#312D2D]
+                hover:text-[#05545C]
               "
               >
                 Login here
@@ -414,7 +415,7 @@ const Login = () => {
               className="
             text-center
             text-sm
-            text-gray-500
+            text-[#647A80]
           "
             >
               Don&apos;t have an account?
@@ -424,9 +425,9 @@ const Login = () => {
                 ml-1
                 cursor-pointer
                 font-medium
-                text-[#BF6952]
+                text-[#087F8C]
                 transition-colors
-                hover:text-[#312D2D]
+                hover:text-[#05545C]
               "
               >
                 Create one
@@ -439,12 +440,12 @@ const Login = () => {
           <p
             className="
         border-t
-        border-gray-100
+        border-[#DCE9E9]
         pt-4
         text-center
         text-xs
         leading-5
-        text-gray-400
+        text-[#8DA1A5]
       "
           >
             Book appointments with trusted healthcare professionals.

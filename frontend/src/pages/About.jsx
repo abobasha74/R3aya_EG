@@ -1,3 +1,4 @@
+
 import { assets } from '../assets/assets'
 
 const About = () => {
@@ -12,13 +13,13 @@ return (
       sm:text-4xl
       font-medium
       tracking-tight
-      text-[#312D2D]
+      text-[#183B45]
     '>
       ABOUT
       <span className='
         ml-2
         font-semibold
-        text-[#BF6952]
+        text-[#087F8C]
       '>
         US
       </span>
@@ -29,7 +30,7 @@ return (
       h-1
       w-16
       rounded-full
-      bg-[#BF6952]
+      bg-[#087F8C]
     ' />
 
   </div>
@@ -62,7 +63,7 @@ return (
         max-w-[430px]
         overflow-hidden
         rounded-3xl
-        bg-[#BF6952]/10
+        bg-[#087F8C]/10
         shadow-lg
       '>
 
@@ -96,7 +97,7 @@ return (
       text-sm
       sm:text-base
       leading-7
-      text-gray-600
+      text-[#647A80]
     '>
 
       <p>
@@ -119,14 +120,14 @@ return (
       <div className='
         rounded-2xl
         border
-        border-[#BF6952]/15
-        bg-[#BF6952]/5
+        border-[#087F8C]/15
+        bg-[#087F8C]/5
         p-6
       '>
 
         <b className='
           text-lg
-          text-[#BF6952]
+          text-[#087F8C]
         '>
           Our Vision
         </b>
@@ -134,7 +135,7 @@ return (
         <p className='
           mt-3
           leading-7
-          text-gray-600
+          text-[#647A80]
         '>
           Our vision at Prescripto is to create a seamless healthcare
           experience for every user. We aim to bridge the gap between
@@ -162,14 +163,14 @@ return (
       text-2xl
       sm:text-3xl
       font-medium
-      text-[#312D2D]
+      text-[#183B45]
     '>
 
       WHY
       <span className='
         ml-2
         font-semibold
-        text-[#BF6952]
+        text-[#087F8C]
       '>
         CHOOSE US
       </span>
@@ -181,7 +182,7 @@ return (
       h-1
       w-16
       rounded-full
-      bg-[#BF6952]
+      bg-[#087F8C]
     ' />
 
   </div>
@@ -203,7 +204,7 @@ return (
       min-h-[230px]
       rounded-2xl
       border
-      border-gray-200
+      border-[#DCE9E9]
       bg-white
       p-8
       md:p-10
@@ -211,14 +212,14 @@ return (
       flex-col
       justify-center
       gap-5
-      text-[#312D2D]
+      text-[#183B45]
       cursor-pointer
       shadow-sm
       transition-all
       duration-300
       hover:-translate-y-2
-      hover:border-[#BF6952]
-      hover:bg-[#BF6952]
+      hover:border-[#087F8C]
+      hover:bg-[#087F8C]
       hover:text-white
       hover:shadow-xl
     '>
@@ -247,7 +248,7 @@ return (
       min-h-[230px]
       rounded-2xl
       border
-      border-gray-200
+      border-[#DCE9E9]
       bg-white
       p-8
       md:p-10
@@ -255,14 +256,14 @@ return (
       flex-col
       justify-center
       gap-5
-      text-[#312D2D]
+      text-[#183B45]
       cursor-pointer
       shadow-sm
       transition-all
       duration-300
       hover:-translate-y-2
-      hover:border-[#BF6952]
-      hover:bg-[#BF6952]
+      hover:border-[#087F8C]
+      hover:bg-[#087F8C]
       hover:text-white
       hover:shadow-xl
     '>
@@ -291,7 +292,7 @@ return (
       min-h-[230px]
       rounded-2xl
       border
-      border-gray-200
+      border-[#DCE9E9]
       bg-white
       p-8
       md:p-10
@@ -299,14 +300,14 @@ return (
       flex-col
       justify-center
       gap-5
-      text-[#312D2D]
+      text-[#183B45]
       cursor-pointer
       shadow-sm
       transition-all
       duration-300
       hover:-translate-y-2
-      hover:border-[#BF6952]
-      hover:bg-[#BF6952]
+      hover:border-[#087F8C]
+      hover:bg-[#087F8C]
       hover:text-white
       hover:shadow-xl
     '>

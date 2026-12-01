@@ -1,3 +1,4 @@
+
 import 'react'
 import { assets } from '../assets/assets'
 import { useNavigate } from 'react-router-dom'
@@ -16,7 +17,7 @@ return (
             min-h-[330px]
             md:min-h-[390px]
             lg:min-h-[430px]
-            bg-[#262626]
+            bg-[#087F8C]
             rounded-3xl
             px-6
             sm:px-10
@@ -30,9 +31,9 @@ return (
                 absolute
                 inset-0
                 bg-gradient-to-r
-                from-black/25
-                via-[#262626]/80
-                to-black/30
+                from-[#05545C]/25
+                via-[#087F8C]/80
+                to-[#066873]/30
                 pointer-events-none
             ' />
 
@@ -45,7 +46,7 @@ return (
                 w-80
                 h-80
                 rounded-full
-                bg-[#BF6952]/15
+                bg-[#16A6A1]/20
                 blur-3xl
                 pointer-events-none
             ' />
@@ -85,7 +86,7 @@ return (
                     lg:text-5xl
                     font-semibold
                     leading-tight
-                    text-[#BF6952]
+                    text-[#FFFFFF]
                 '>
 
                     <p>
@@ -107,11 +108,11 @@ return (
 
                     className='
                         w-fit
-                        bg-[#BF6952]
+                        bg-[#FFFFFF]
                         text-sm
                         sm:text-base
                         font-medium
-                        text-white
+                        text-[#087F8C]
                         px-8
                         py-3.5
                         rounded-full
@@ -121,7 +122,7 @@ return (
                         duration-300
                         hover:scale-105
                         hover:shadow-xl
-                        hover:bg-[#c97862]
+                        hover:bg-[#E3F4F3]
                         focus:outline-none
                         focus:ring-2
                         focus:ring-white/70

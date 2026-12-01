@@ -1,3 +1,4 @@
+
 import 'react'
 import { specialityData } from '../assets/assets'
 import { Link } from 'react-router-dom'
@@ -24,7 +25,7 @@ transition: { duration: 0.4, ease: "easeOut" },
 
 const SpecialityMenu = () => {
 return (
-<div id='speciality' className=' flex flex-col items-center gap-5 py-20 text-[#262626] ' >
+<div id='speciality' className=' flex flex-col items-center gap-5 py-20 text-[#183B45] ' >
 
         <motion.h1
             initial={{ opacity: 0, y: 16 }}
@@ -58,7 +59,7 @@ return (
                 text-sm
                 sm:text-base
                 leading-relaxed
-                text-gray-500
+                text-[#647A80]
             '
         >
             Simply browse through our extensive list of trusted doctors,
@@ -112,13 +113,13 @@ return (
                             rounded-2xl
                             bg-white
                             border
-                            border-[#BF6952]/10
+                            border-[#087F8C]/10
                             shadow-sm
                             cursor-pointer
                             transition-all
                             duration-300
                             hover:shadow-lg
-                            hover:border-[#BF6952]/30
+                            hover:border-[#087F8C]/30
                         '
                     >
 
@@ -129,7 +130,7 @@ return (
                             w-28
                             h-28
                             rounded-full
-                            bg-[#BF6952]/5
+                            bg-[#087F8C]/5
                         '>
 
                             <img
@@ -150,7 +151,7 @@ return (
                             text-sm
                             sm:text-base
                             font-medium
-                            text-[#262626]
+                            text-[#183B45]
                             text-center
                         '>
                             {item.speciality}
