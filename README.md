@@ -6,8 +6,8 @@ The system provides dedicated interfaces for patients, doctors, and administrato
 
 ## 🌐 Live Demo
 
-- **Frontend:** https://cybersentinels.cloud
-- **Admin Dashboard:** https://cybersentinels.cloud/admin
+- **Frontend:** https://r3aya-web-site.vercel.app
+- **Admin Dashboard:** https://r3aya-admin-doctors.vercel.app
 
 ## 🎨 Design
 
