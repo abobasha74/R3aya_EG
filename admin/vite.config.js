@@ -1,8 +1,19 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+/* global process */
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: { port: 5174 },
-})
+
+  base: process.env.VERCEL ? "/" : "/admin/",
+
+  server: {
+    port: 5174,
+    host: true,
+  },
+
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+  },
+});
