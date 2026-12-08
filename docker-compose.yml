@@ -1,0 +1,12 @@
+services:
+  app:
+    build: ./backend
+    container_name: r3aya-backend
+    ports:
+      - "80:5000" # public port 80 -> Express on 5000
+    env_file:
+      - ./backend/.env # secrets live on the server only (never in git)
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+    restart: always
